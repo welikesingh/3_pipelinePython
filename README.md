@@ -7,8 +7,45 @@ Access URL: http://127.0.0.1:5000
 docker build -t python-jenkins-app .
 docker run -d -p 5000:5000 --name python-jenkins-app python-jenkins-app
 Access URL: http://127.0.0.1:5000/
-docker container rm -f python-jenkins-app
+docker container rm -f python-jenkins-
 
+# Prerequisite: Install docker and restart jenkins service
+```
+        Install docker for jenkins user
+
+        login with ubuntu user: 
+        https://get.docker.com/
+        curl -fsSL https://get.docker.com -o install-docker.sh
+        sudo usermod -aG docker $USER
+        sudo usermod -aG docker Jenkins
+        # Restart Jenkins so it picks up the new group (this step is required)
+        sudo systemctl restart Jenkins
+
+
+        # Check that it worked
+        sudo -u jenkins docker ps
+        sudo -u jenkins docker info
+
+        sudo -i
+        su jenkins
+        docker info
+```
+
+
+# Jenkins Project
+Refer: https://www.jenkins.io/doc/tutorials/build-a-python-app-with-pyinstaller/
+Type Pipeline
+Pipeline Definition : Pipeline script for SCM
+SCM: Git
+REpostory URL: https://github.com/welikesingh/3_pipelinePython.git
+Branch Specifier: */main
+Script Path: Jenkinsfile
+  this is case sensitive so enter as per filename where pipeline is written
+
+
+Build now and verify: 
+http://<VM_PUBLIC_IP>:5000
+http://184.72.210.13:5000
 
 
 
