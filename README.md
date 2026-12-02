@@ -48,6 +48,22 @@ http://<VM_PUBLIC_IP>:5000
 http://184.72.210.13:5000
 
 
+# Turn on the trigger in Jenkins
+```
+pipeline {
+    agent any
+    triggers {
+        githubPush()
+    }
+    stages {
+        // ... your existing stages
+    }
+}
+
+
+click Build Now once by hand after committing it. Jenkins only reads the triggers block when it runs the pipeline.
+```
+
 
 🚀 Jenkins CI/CD for Containerized AWS Deployments
 (Docker • Terraform • ECR • ECS)
