@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def hello():
-    return "Hello Balwant, This isfrom Jenkins CI/CD using Docker!"
+    return "Hello Balwant, This is from Jenkins CI/CD using Docker!"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
