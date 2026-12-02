@@ -7,11 +7,11 @@ pipeline {
 
   stages {
 
-    stage('Checkout') {
-      steps {
-        checkout scm
-      }
-    }
+    // stage('Checkout') {
+    //   steps {
+    //     checkout scm
+    //   }
+    // }
 
     stage('Build Docker Image') {
       steps {
